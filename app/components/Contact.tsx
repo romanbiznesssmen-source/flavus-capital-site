@@ -1,261 +1,255 @@
-'use client';
+"use client";
 
-import { useState, FormEvent } from 'react';
-import Image from 'next/image';
+import { FormEvent, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  ArrowUpRight,
+  ChatText,
+  Clock,
+  EnvelopeSimple,
+  PaperPlaneTilt,
+  Phone,
+  WhatsappLogo,
+} from "@phosphor-icons/react";
+import { site, whatsappUrl } from "@/lib/site";
+import { fadeUp, stagger } from "@/lib/motion";
 
 export default function Contact() {
+  const reduce = useReducedMotion();
   const [formData, setFormData] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
-    service: 'company-formation',
-    preferredContact: 'Phone',
-    taskDescription: '',
+    name: "",
+    contact: "",
+    message: "",
   });
-  const [privacyAgreed, setPrivacyAgreed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
+  const [status, setStatus] = useState<{
+    type: "success" | "error" | null;
+    message: string;
+  }>({ type: null, message: "" });
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    if (!privacyAgreed) {
-      setSubmitStatus({ type: 'error', message: 'Please agree to the Privacy Policy' });
-      return;
-    }
-
     setIsSubmitting(true);
-    setSubmitStatus({ type: null, message: '' });
+    setStatus({ type: null, message: "" });
 
     try {
-      const response = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          fullName: formData.fullName,
-          phone: formData.phone,
-          email: formData.email || undefined,
-          service: formData.service,
-          preferredContact: formData.preferredContact,
-          taskDescription: formData.taskDescription || undefined,
+          fullName: formData.name,
+          phone: formData.contact,
+          email: formData.contact.includes("@") ? formData.contact : undefined,
+          taskDescription: formData.message,
+          service: "general-enquiry",
+          preferredContact: "WhatsApp",
         }),
       });
 
       const data = await response.json();
 
       if (response.ok && data.success) {
-        setSubmitStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully.' });
-        // Reset form
-        setFormData({
-          fullName: '',
-          phone: '',
-          email: '',
-          service: 'company-formation',
-          preferredContact: 'Phone',
-          taskDescription: '',
+        setStatus({
+          type: "success",
+          message: "Thank you. Your enquiry has been sent.",
         });
-        setPrivacyAgreed(false);
+        setFormData({ name: "", contact: "", message: "" });
       } else {
-        setSubmitStatus({ type: 'error', message: data.error || 'Failed to send message. Please try again.' });
+        setStatus({
+          type: "error",
+          message: data.error || "Failed to send. Please try WhatsApp instead.",
+        });
       }
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      setSubmitStatus({ type: 'error', message: 'An error occurred. Please try again later.' });
+    } catch {
+      setStatus({
+        type: "error",
+        message: "Something went wrong. Please try WhatsApp instead.",
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="relative py-20 scroll-mt-24">
-      <div className="max-w-[1400px] mx-auto px-3 md:px-8 pt-4 pb-12">
-        {/* Main Contact Card with rounded corners and shadow - similar to Hero */}
-        <div className="relative bg-white rounded-[2.5rem] shadow-2xl">
-          {/* Background Image in container */}
-          <div className="relative h-[1100px] md:h-[700px] z-0 rounded-[2.5rem] overflow-hidden">
-            <Image
-              src="/d9ee7766-4e01-4c01-bb74-902bacd98aa7.png"
-              alt="Contact background"
-              fill
-              className="object-cover"
-              priority
-            />
-            {/* Subtle gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40" />
+    <section id="contact" className="section-pad scroll-mt-28 bg-white">
+      <div className="page-wrap grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
+        <motion.div {...(reduce ? {} : fadeUp)} className="md:col-span-5">
+          <h2 className="section-title">Contact</h2>
+          <p className="section-lead max-w-md">
+            Tell us what you need. Share a short brief and we will come back
+            with clear next steps on WhatsApp or email.
+          </p>
+
+          <div className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-[var(--surface-soft)] px-5 py-3 text-base text-[var(--ink-muted)] md:text-lg">
+            <Clock className="h-5 w-5 text-[var(--accent)]" weight="regular" />
+            Typical reply: same business day
           </div>
 
-          {/* Contact Form Overlay */}
-          <div className="absolute inset-0 flex items-start md:items-center z-10 rounded-[2.5rem]">
-            <div className="w-full max-w-[900px] mx-auto px-3 md:px-8 py-6 md:py-12">
-              <div className="backdrop-blur-xl bg-white/20 border border-white/30 rounded-[30px] p-5 md:p-12 shadow-2xl w-full">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <p className="text-white/80 text-xs font-semibold mb-3 tracking-[0.2em] uppercase" style={{ fontFamily: 'Corbel, sans-serif' }}>Contact</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-4" style={{ fontFamily: 'Corbel, sans-serif' }}>
-              Get In Touch
-            </h2>
-            <p className="text-white text-base drop-shadow-md" style={{ fontFamily: 'Corbel, sans-serif' }}>
-              Corporate advisory and document clearing services supporting entrepreneurs and investors across the Emirates.
-            </p>
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
-            {/* Status Message */}
-            {submitStatus.type && (
-              <div className={`p-4 rounded-lg ${
-                submitStatus.type === 'success' 
-                  ? 'bg-green-500/20 border border-green-500/50 text-green-100' 
-                  : 'bg-red-500/20 border border-red-500/50 text-red-100'
-              }`}>
-                <p className="text-sm font-medium" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  {submitStatus.message}
-                </p>
-              </div>
-            )}
-
-            {/* First Row - Name and Phone */}
-            <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-              <div>
-                <label className="block text-white text-xs font-semibold mb-2 uppercase tracking-wider drop-shadow-md" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  FULL NAME *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.fullName}
-                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                  className="w-full px-4 py-3.5 backdrop-blur-md bg-white/30 border border-white/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/60 text-white placeholder:text-white/70 transition-all"
-                  placeholder="Enter your full name"
-                  style={{ fontFamily: 'Corbel, sans-serif' }}
-                />
-              </div>
-              <div>
-                <label className="block text-white text-xs font-semibold mb-2 uppercase tracking-wider drop-shadow-md" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  PHONE *
-                </label>
-                <input
-                  type="tel"
-                  required
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full px-4 py-3.5 backdrop-blur-md bg-white/30 border border-white/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/60 text-white placeholder:text-white/70 transition-all"
-                  placeholder="Enter your phone number"
-                  style={{ fontFamily: 'Corbel, sans-serif' }}
-                />
-              </div>
-            </div>
-
-            {/* Second Row - Email and Service */}
-            <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-              <div>
-                <label className="block text-white text-xs font-semibold mb-2 uppercase tracking-wider drop-shadow-md" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  EMAIL
-                </label>
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3.5 backdrop-blur-md bg-white/30 border border-white/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/60 text-white placeholder:text-white/70 transition-all"
-                  placeholder="Enter your email"
-                  style={{ fontFamily: 'Corbel, sans-serif' }}
-                />
-              </div>
-              <div>
-                <label className="block text-white text-xs font-semibold mb-2 uppercase tracking-wider drop-shadow-md" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  SELECT SERVICE
-                </label>
-                <select
-                  value={formData.service}
-                  onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                  className="w-full px-4 py-3.5 backdrop-blur-md bg-white/30 border border-white/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/60 text-white transition-all"
-                  style={{ fontFamily: 'Corbel, sans-serif' }}
+          <ul className="mt-10 space-y-3">
+            {[
+              {
+                href: site.phoneHref,
+                icon: Phone,
+                label: "Phone",
+                value: site.phoneDisplay,
+                external: false,
+              },
+              {
+                href: site.emailHref,
+                icon: EnvelopeSimple,
+                label: "Email",
+                value: site.email,
+                external: false,
+              },
+              {
+                href: whatsappUrl("general"),
+                icon: WhatsappLogo,
+                label: "WhatsApp",
+                value: "Chat on WhatsApp",
+                external: true,
+                fill: true as const,
+              },
+            ].map((item, index) => (
+              <motion.li
+                key={item.label}
+                initial={reduce ? false : { opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={stagger(index)}
+              >
+                <a
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  className="group flex items-center gap-4 rounded-[1.75rem] bg-[var(--surface-soft)] p-5 transition-all duration-500 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)]"
                 >
-                  <option value="company-formation" className="text-[#222221]">Company Formation</option>
-                  <option value="document-clearance" className="text-[#222221]">Document Clearance & PRO Services</option>
-                  <option value="translation" className="text-[#222221]">Translation & Document Legalization</option>
-                  <option value="power-of-attorney" className="text-[#222221]">Power of Attorney & Notary Services</option>
-                  <option value="visa" className="text-[#222221]">Visa & Immigration Services</option>
-                  <option value="labor" className="text-[#222221]">Labor & Employment Services</option>
-                  <option value="banking" className="text-[#222221]">Banking Support Services</option>
-                  <option value="tax" className="text-[#222221]">Tax Residency & Compliance Support</option>
-                  <option value="ongoing" className="text-[#222221]">Ongoing Corporate & Administrative Support</option>
-                </select>
-              </div>
-            </div>
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[var(--accent)] shadow-[inset_0_0_0_1px_rgba(17,21,28,0.06)]">
+                    <item.icon
+                      className="h-6 w-6"
+                      weight={item.fill ? "fill" : "regular"}
+                    />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-[var(--ink-muted)]">
+                      {item.label}
+                    </span>
+                    <span className="mt-0.5 inline-flex items-center gap-1 text-lg font-semibold text-[var(--ink)] group-hover:text-[var(--accent)]">
+                      {item.value}
+                      {item.external && (
+                        <ArrowUpRight className="h-4 w-4 opacity-50" weight="bold" />
+                      )}
+                    </span>
+                  </span>
+                </a>
+              </motion.li>
+            ))}
+          </ul>
+        </motion.div>
 
-            {/* Task Description */}
-            <div>
-              <label className="block text-white text-xs font-semibold mb-2 uppercase tracking-wider drop-shadow-md" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                DESCRIBE YOUR TASK/REQUEST
-              </label>
-              <textarea
-                value={formData.taskDescription}
-                onChange={(e) => setFormData({ ...formData, taskDescription: e.target.value })}
-                className="w-full px-4 py-3.5 backdrop-blur-md bg-white/30 border border-white/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/60 text-white placeholder:text-white/70 transition-all resize-none"
-                placeholder="Describe your task/request"
-                rows={4}
-                style={{ fontFamily: 'Corbel, sans-serif' }}
-              />
-            </div>
-
-            {/* Set Us a Task Section */}
-            <div className="space-y-3 md:space-y-4 pt-4 md:pt-6 border-t border-white/30">
-              {/* Preferred Method of Contact */}
-              <div>
-                <label className="block text-white text-sm font-semibold mb-3 drop-shadow-md" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  Preferred Method of Contact *
-                </label>
-                <div className="flex flex-wrap gap-6">
-                  {['Phone', 'Email', 'Messenger'].map((method) => (
-                    <label
-                      key={method}
-                      className="flex items-center cursor-pointer"
-                    >
-                      <input
-                        type="radio"
-                        name="preferredContact"
-                        value={method}
-                        checked={formData.preferredContact === method}
-                        onChange={(e) => setFormData({ ...formData, preferredContact: e.target.value })}
-                        className="mr-2 w-4 h-4 text-white focus:ring-white/50 accent-white"
-                      />
-                      <span className="text-white text-sm drop-shadow-md" style={{ fontFamily: 'Corbel, sans-serif' }}>{method}</span>
-                    </label>
-                  ))}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="md:col-span-7"
+        >
+          <div className="shell">
+            <form
+              onSubmit={handleSubmit}
+              className="shell-inner bg-white p-6 md:p-9"
+            >
+              <div className="mb-7 flex items-start gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-white">
+                  <ChatText className="h-6 w-6" weight="regular" />
+                </span>
+                <div>
+                  <h3 className="display text-2xl text-[var(--ink)] md:text-[1.75rem]">
+                    Send an enquiry
+                  </h3>
+                  <p className="mt-1.5 text-base text-[var(--ink-muted)]">
+                    Prefer a written brief? Use the form and we will follow up.
+                  </p>
                 </div>
               </div>
-            </div>
 
-            {/* Privacy Policy and Submit */}
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 pt-4 md:pt-6">
+              <div className="space-y-5">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="name" className="text-base font-medium text-[var(--ink)]">
+                    Name
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="Your full name"
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, name: e.target.value }))
+                    }
+                    className="rounded-[1.25rem] border-0 bg-[var(--surface-soft)] px-5 py-4 text-base text-[var(--ink)] outline-none ring-1 ring-[var(--line)] transition-shadow placeholder:text-[var(--ink-muted)]/50 focus:ring-2 focus:ring-[var(--accent)]/25"
+                    autoComplete="name"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="contact" className="text-base font-medium text-[var(--ink)]">
+                    Email or WhatsApp Number
+                  </label>
+                  <input
+                    id="contact"
+                    name="contact"
+                    required
+                    placeholder="name@email.com or +971..."
+                    value={formData.contact}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, contact: e.target.value }))
+                    }
+                    className="rounded-[1.25rem] border-0 bg-[var(--surface-soft)] px-5 py-4 text-base text-[var(--ink)] outline-none ring-1 ring-[var(--line)] transition-shadow placeholder:text-[var(--ink-muted)]/50 focus:ring-2 focus:ring-[var(--accent)]/25"
+                    autoComplete="email"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="message" className="text-base font-medium text-[var(--ink)]">
+                    How can we help?
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={5}
+                    placeholder="Buy, sell, rent out, or request a Property Health Check..."
+                    value={formData.message}
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, message: e.target.value }))
+                    }
+                    className="resize-y rounded-[1.25rem] border-0 bg-[var(--surface-soft)] px-5 py-4 text-base text-[var(--ink)] outline-none ring-1 ring-[var(--line)] transition-shadow placeholder:text-[var(--ink-muted)]/50 focus:ring-2 focus:ring-[var(--accent)]/25"
+                  />
+                </div>
+              </div>
+
+              {status.type && (
+                <p
+                  className={`mt-4 text-base ${
+                    status.type === "success" ? "text-emerald-700" : "text-red-700"
+                  }`}
+                  role="status"
+                >
+                  {status.message}
+                </p>
+              )}
+
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="backdrop-blur-md bg-white/40 hover:bg-white/50 border border-white/50 text-[#222221] font-semibold px-10 py-3.5 rounded-lg transition-all uppercase tracking-wider order-2 md:order-1 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
-                style={{ fontFamily: 'Corbel, sans-serif' }}
+                className="mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-7 py-4 text-base font-semibold text-white transition-all duration-500 hover:bg-[var(--accent)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 md:w-auto"
               >
-                {isSubmitting ? 'Sending...' : 'Enquire'}
+                <PaperPlaneTilt className="h-5 w-5" weight="fill" />
+                {isSubmitting ? "Sending..." : "Send Enquiry"}
               </button>
-              <label className="flex items-center cursor-pointer order-1 md:order-2">
-                <input
-                  type="checkbox"
-                  checked={privacyAgreed}
-                  onChange={(e) => setPrivacyAgreed(e.target.checked)}
-                  className="mr-2 w-4 h-4 text-white focus:ring-white/50 accent-white"
-                />
-                <span className="text-white text-sm drop-shadow-md" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  I&apos;ve read and agree to the Privacy Policy.*
-                </span>
-              </label>
-            </div>
-          </form>
-              </div>
-            </div>
+            </form>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

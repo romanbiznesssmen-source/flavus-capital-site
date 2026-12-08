@@ -1,0 +1,38 @@
+# Flavus Capital
+
+> Flavus Capital is a full-service real estate agency based in Dubai. We help clients buy, sell and rent out property across the UAE, and offer a Property Health Check for owners deciding whether to hold, rent out or sell.
+
+Base URL: https://flavuscapital.com/
+
+Flavus Capital works with off-plan and resale properties. Communication is primarily through WhatsApp and email. Founder experience includes 10 years in the Dubai market.
+
+## Pages
+
+- [Home](https://flavuscapital.com/): Main landing page with services, Property Health Check, about and contact
+- [Services](https://flavuscapital.com/#services): Buy, sell and rent-out support
+- [Property Health Check](https://flavuscapital.com/#health-check): Market analysis for owners
+- [About](https://flavuscapital.com/#about): Agency overview and positioning
+- [Contact](https://flavuscapital.com/#contact): Phone, email, WhatsApp and enquiry form
+
+## Services
+
+- Buy a Property: Shortlisting, due diligence and offer support across the UAE
+- Sell Your Property: Pricing, marketing and negotiation through transfer
+- Rent Out Your Property: Tenant sourcing, lease setup and owner updates
+- Property Health Check: Comparable sales, rental demand and ownership-cost analysis
+
+## Contact
+
+- Website: https://flavuscapital.com/
+- Email: hello@flavuscapital.com
+- Phone: +971 50 000 0000
+- WhatsApp: https://wa.me/971500000000
+- Location: Dubai, United Arab Emirates
+
+## Optional
+
+- [Full summary](https://flavuscapital.com/llms-full.txt): Longer plain-text overview of services and process
+- [Sitemap](https://flavuscapital.com/sitemap.xml): Machine-readable page list
+- [Robots](https://flavuscapital.com/robots.txt): Crawler rules
+- [Humans](https://flavuscapital.com/humans.txt): Site credits
+- [Site builder](https://telebots.site/en): Website created by Telebots

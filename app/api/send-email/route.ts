@@ -9,15 +9,11 @@ const RECIPIENT_EMAIL = process.env.EMAILJS_RECIPIENT_EMAIL || "roman.fedoniuk@g
 
 // Service name mapping
 const SERVICE_NAMES: Record<string, string> = {
-  'company-formation': 'Company Formation',
-  'document-clearance': 'Document Clearance & PRO Services',
-  'translation': 'Translation & Document Legalization',
-  'power-of-attorney': 'Power of Attorney & Notary Services',
-  'visa': 'Visa & Immigration Services',
-  'labor': 'Labor & Employment Services',
-  'banking': 'Banking Support Services',
-  'tax': 'Tax Residency & Compliance Support',
-  'ongoing': 'Ongoing Corporate & Administrative Support',
+  "general-enquiry": "General Enquiry",
+  buy: "Buy a Property",
+  sell: "Sell Your Property",
+  rent: "Rent Out Your Property",
+  "health-check": "Property Health Check",
 };
 
 export async function POST(req: NextRequest) {
@@ -100,7 +96,7 @@ export async function POST(req: NextRequest) {
         <p><strong>Preferred Method of Contact:</strong> ${preferredContact}</p>
         ${taskDescription ? `<p><strong>Task/Request Description:</strong><br>${taskDescription.replace(/\n/g, '<br>')}</p>` : ''}
         <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
-        <p style="color: #666; font-size: 12px;">This email was sent from the Flavus Business Services contact form.</p>
+        <p style="color: #666; font-size: 12px;">This email was sent from the Flavus Capital contact form.</p>
       </div>
     `;
 

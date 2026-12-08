@@ -1,72 +1,78 @@
-import Image from 'next/image';
+"use client";
+
+import { motion, useReducedMotion } from "motion/react";
+import { UserFocus } from "@phosphor-icons/react";
+import { aboutHighlights } from "@/lib/site";
+import { fadeUp, stagger } from "@/lib/motion";
+import { SiteIcon } from "./icons";
 
 export default function About() {
+  const reduce = useReducedMotion();
+
   return (
-    <section id="about" className="relative py-24 bg-[#F5F5F0] z-10 md:z-auto">
-      <div className="max-w-[1400px] mx-auto px-0 md:px-8">
-        <div className="relative flex items-center min-h-[800px]">
-          {/* Left Side - About Card with overlap */}
-          <div className="relative z-20 w-full lg:w-[55%] lg:pr-8 flex items-center">
-            <div className="bg-[#FAF5F1] rounded-none md:rounded-3xl p-8 md:p-12 shadow-2xl w-full">
-              {/* Header */}
-              <div className="mb-8">
-                <p className="text-[#6F6F6E] text-xs font-semibold mb-2 tracking-[0.2em] uppercase" style={{ fontFamily: 'Corbel, sans-serif' }}>About</p>
-                <h2 className="text-5xl font-bold text-[#222221] leading-tight mb-3" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  Flavus Business Services
-                </h2>
-              </div>
-
-              {/* Description */}
-              <div className="space-y-5 mb-8 text-[#222221] max-w-[640px]">
-                <p className="text-lg font-medium leading-relaxed text-justify md:text-left" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  Step into a new era of business excellence in Dubai, where <span className="font-bold">Flavus Business Services</span> redefines corporate advisory with unmatched sophistication and precision.
-                </p>
-                <p className="text-lg font-medium leading-relaxed text-justify md:text-left" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  Nestled in the heart of the UAE, we are more than consultants — we are architects of opportunity. Our seamless blend of resort-style service and urban vibrancy creates an environment where sophistication meets authenticity, and ambition transforms into achievement.
-                </p>
-                <p className="text-lg font-medium leading-relaxed text-justify md:text-left" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                  From <span className="font-bold">company formation</span> and <span className="font-bold">Golden Visa processing</span> to <span className="font-bold">residency management</span>, <span className="font-bold">document legalization</span>, and <span className="font-bold">certified translation</span> — we orchestrate every detail with precision.
-                </p>
-                
-                {/* Key Values */}
-                <div className="bg-white/80 rounded-xl p-4 md:p-5 mt-6">
-                  <p className="text-base md:text-lg font-bold text-[#222221] mb-3" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                    Our Foundation
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 md:gap-3 text-[#222221] text-sm md:text-base font-bold" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                    <span className="flex items-center gap-1.5">
-                      <span className="text-[#F9DC0A] text-lg">✓</span>
-                      <span>Compliance</span>
-                    </span>
-                    <span className="text-[#6F6F6E] hidden md:inline">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="text-[#F9DC0A] text-lg">✓</span>
-                      <span>Clarity</span>
-                    </span>
-                    <span className="text-[#6F6F6E] hidden md:inline">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <span className="text-[#F9DC0A] text-lg">✓</span>
-                      <span>Continuity</span>
-                    </span>
-                  </div>
+    <section id="about" className="section-pad scroll-mt-28 bg-white">
+      <div className="page-wrap grid grid-cols-1 items-center gap-12 md:grid-cols-12 md:gap-16">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.97, y: 24 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          className="md:col-span-5"
+        >
+          <div className="shell">
+            <div className="shell-inner relative aspect-[4/5] overflow-hidden">
+              <div className="absolute inset-0 bg-[linear-gradient(145deg,#163a52_0%,#11151c_58%,#2a3340_100%)]" />
+              <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_28%_18%,rgba(255,255,255,0.28),transparent_42%),radial-gradient(circle_at_78%_78%,rgba(56,140,180,0.28),transparent_40%)]" />
+              <div className="relative z-10 flex h-full flex-col items-center justify-center p-10 text-center">
+                <div className="mb-6 flex h-32 w-32 items-center justify-center rounded-full border border-white/25 bg-white/12">
+                  <UserFocus className="h-14 w-14 text-white" weight="regular" />
                 </div>
+                <p className="card-title card-title-light">Founder portrait</p>
+                <p className="body-copy body-copy-light mt-3 max-w-[260px]">
+                  Placeholder until the brand portrait is ready.
+                </p>
               </div>
             </div>
           </div>
+        </motion.div>
 
-          {/* Right Side - Professional Image with overlap */}
-          <div className="absolute right-0 top-0 bottom-0 w-full lg:w-[65%] -z-10 lg:z-0">
-            <div className="relative h-full min-h-[800px] rounded-3xl overflow-hidden bg-[#F5F5F0]">
-              <Image
-                src="/about-section.png"
-                alt="Flavus Business Services"
-                fill
-                className="object-contain object-center"
-                priority
-              />
-            </div>
+        <motion.div {...(reduce ? {} : fadeUp)} className="md:col-span-7">
+          <h2 className="section-title">About Flavus Capital</h2>
+          <div className="mt-7 max-w-[58ch] space-y-4">
+            <p className="body-copy !text-[1.15rem] md:!text-[1.25rem]">
+              Flavus Capital is a full-service real estate agency. Our founder
+              brings 10 years of experience in Dubai. We support clients from
+              property selection and negotiation through handover, leasing and
+              resale.
+            </p>
+            <p className="body-copy !text-[1.15rem] md:!text-[1.25rem]">
+              Whether you are buying your first home, selling an investment or
+              deciding what to do with a unit you already own, we keep the
+              process clear, practical and grounded in local market reality.
+            </p>
           </div>
-        </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-3">
+            {aboutHighlights.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={reduce ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={stagger(index)}
+                className="border-t border-[var(--line)] pt-6 text-center sm:text-left"
+              >
+                <div className="icon-bubble icon-bubble-accent mx-auto mb-5 sm:mx-0">
+                  <SiteIcon name={item.icon} weight="regular" />
+                </div>
+                <h3 className="card-title !text-[1.35rem] md:!text-[1.5rem]">
+                  {item.title}
+                </h3>
+                <p className="body-copy mt-3">{item.text}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

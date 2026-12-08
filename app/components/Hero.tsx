@@ -1,184 +1,256 @@
-'use client';
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { heroServices } from '../data/services';
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ChatText,
+  WhatsappLogo,
+} from "@phosphor-icons/react";
+import { heroCards, heroImage, heroVideo, site, whatsappUrl } from "@/lib/site";
+import { easeOut } from "@/lib/motion";
+import { SiteIcon } from "./icons";
+import { useEnquiry } from "./EnquiryProvider";
 
-export default function Hero() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-
-  useEffect(() => {
-    if (!isAutoPlaying) return;
-    
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % heroServices.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [isAutoPlaying]);
-
-  const nextService = () => {
-    setCurrentIndex((prev) => (prev + 1) % heroServices.length);
-    setIsAutoPlaying(false);
-  };
-
-  const prevService = () => {
-    setCurrentIndex((prev) => (prev - 1 + heroServices.length) % heroServices.length);
-    setIsAutoPlaying(false);
-  };
-
-  const goToService = (index: number) => {
-    setCurrentIndex(index);
-    setIsAutoPlaying(false);
-  };
-
-  const currentService = heroServices[currentIndex];
-  const nextServiceData = heroServices[(currentIndex + 1) % heroServices.length];
+function HeroCards({
+  reduce,
+  variant,
+}: {
+  reduce: boolean | null;
+  variant: "overlay" | "stack";
+}) {
+  const isStack = variant === "stack";
 
   return (
-    <section id="home" className="relative pt-24 z-40 md:z-auto">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-4 pb-32 md:pb-12">
-        {/* Main Hero Card with rounded corners and shadow */}
-        <div className="relative bg-white rounded-[2.5rem] shadow-2xl">
-          {/* Background Image */}
-          <div className="relative h-[700px] md:h-[800px] z-0 rounded-[2.5rem] overflow-hidden">
-            <Image
-              src="/dubai-museum-hero.jpg"
-              alt="Dubai museums"
-              fill
-              className="object-cover"
-              priority
-            />
-            {/* Darker gradient overlay for better readability */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70" />
-          </div>
+    <div
+      className={
+        isStack
+          ? "relative mx-auto max-w-lg pb-2 pt-1"
+          : "relative mx-auto flex max-w-md flex-col gap-4 lg:ml-auto lg:max-w-none lg:gap-0"
+      }
+    >
+      {heroCards.map((card, index) => {
+        const isTop = index === 0;
+        return (
+          <motion.div
+            key={card.title}
+            initial={
+              reduce
+                ? false
+                : { opacity: 0, y: 36, x: isStack ? (isTop ? -18 : 18) : 16 }
+            }
+            animate={{ opacity: 1, y: 0, x: 0 }}
+            transition={{
+              duration: 0.85,
+              delay: 0.32 + index * 0.12,
+              ease: easeOut,
+            }}
+            className={
+              isStack
+                ? `relative ${
+                    isTop
+                      ? "z-20 mb-[-1.75rem] ml-0 mr-5 w-[92%] -rotate-2"
+                      : "z-10 ml-5 mr-0 mt-1 w-[92%] rotate-2"
+                  }`
+                : `relative ${
+                    isTop
+                      ? "lg:z-20 lg:mb-[-2rem] lg:mr-6 lg:w-[93%]"
+                      : "lg:z-10 lg:ml-6 lg:w-[93%]"
+                  }`
+            }
+          >
+            <div
+              className={
+                isStack
+                  ? "rounded-[1.85rem] bg-white p-1.5 shadow-[0_18px_50px_rgba(17,21,28,0.12)] ring-1 ring-black/5"
+                  : "rounded-[2rem] bg-white/15 p-1.5 ring-1 ring-white/20 md:rounded-[2.25rem]"
+              }
+            >
+              <Link
+                href={card.href}
+                className={`group relative block overflow-hidden rounded-[1.55rem] transition-transform duration-500 ease-[var(--ease-soft)] hover:-translate-y-1 md:rounded-[1.9rem] ${
+                  !isStack && isTop ? "md:rotate-[-1deg]" : ""
+                } ${!isStack && !isTop ? "md:rotate-[1deg]" : ""}`}
+              >
+                <div className="relative aspect-[5/3.35] min-h-[200px] md:min-h-[230px]">
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    fill
+                    className="object-cover transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.04]"
+                    sizes="(max-width: 1024px) 90vw, 420px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20" />
+                  <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/50 to-transparent" />
 
-          {/* Hero Content Overlay */}
-          <div className="absolute inset-0 flex items-center z-10 rounded-[2.5rem]">
-            <div className="w-full max-w-7xl mx-auto px-6 md:px-12">
-              <div className="grid md:grid-cols-2 gap-16 items-center">
-                {/* Left Side - Text Content */}
-                <div className="text-left space-y-6 pt-44 md:pt-10">
-                  <p className="text-white text-xl font-normal tracking-wide" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                    United Arab Emirates
-                  </p>
-                  <h1 className="text-6xl md:text-7xl font-bold text-white leading-[1.1] tracking-tight" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                    Flavus Business
-                    <br />
-                    Services
-                  </h1>
-                  <p className="text-white text-lg font-light" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                    Corporate Advisory &amp; Document Clearing
-                  </p>
-                  <Link
-                    href="#contact"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      const element = document.getElementById('contact');
-                      if (element) {
-                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                      }
-                    }}
-                    className="inline-block backdrop-blur-xl bg-white/20 hover:bg-white/30 border border-white/30 text-white font-semibold px-8 py-3.5 rounded-lg transition-all mt-6 shadow-2xl hover:shadow-[0_0_30px_rgba(249,220,10,0.3)] hover:border-[#F9DC0A]/50"
-                    style={{ fontFamily: 'Corbel, sans-serif' }}
-                  >
-                    Submit Your Request
-                  </Link>
-                </div>
+                  <div className="icon-bubble icon-bubble-glass absolute left-5 top-5 !h-14 !w-14">
+                    <SiteIcon name={card.icon} weight="regular" />
+                  </div>
 
-                {/* Right Side - Image Cards */}
-                <div className="relative flex items-center justify-center md:justify-end">
-                  <div className="relative w-full max-w-md">
-                    {/* Card Stack */}
-                    <div className="relative">
-                      {/* Top Left Card - Larger - Current Service */}
-                      <Link href="#services" className="block">
-                        <div className="relative rounded-3xl overflow-hidden shadow-2xl w-[280px] h-[360px] transform -rotate-2 backdrop-blur-sm bg-white/70 transition-all duration-500 z-50 cursor-pointer hover:scale-105">
-                          <Image
-                            src={currentService.image}
-                            alt={currentService.title}
-                            fill
-                            className="object-cover transition-opacity duration-500"
-                            key={currentIndex}
-                          />
-                          <div className="absolute inset-0 bg-black/40" />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                          <div className="absolute bottom-8 left-6 right-6 text-left">
-                            <p className="text-white/80 text-xs mb-2 uppercase tracking-wider" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                              {currentService.subtitle}
-                            </p>
-                            <h3 className="text-2xl font-bold text-white leading-tight" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                              {currentService.title.split(' ').map((word, i, arr) => (
-                                <span key={i}>
-                                  {word}
-                                  {i < arr.length - 1 && <br />}
-                                </span>
-                              ))}
-                            </h3>
-                          </div>
-                        </div>
-                      </Link>
-
-                      {/* Bottom Right Card - Overlapping - Next Service */}
-                      <Link href="#services" className="block">
-                        <div className="absolute top-24 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:-right-16 rounded-3xl overflow-hidden shadow-2xl w-[260px] h-[340px] md:w-[280px] md:h-[360px] transform rotate-3 backdrop-blur-sm bg-white/70 transition-all duration-500 z-40 cursor-pointer hover:scale-105">
-                          <Image
-                            src={nextServiceData.image}
-                            alt={nextServiceData.title}
-                            fill
-                            className="object-cover"
-                          />
-                          <div className="absolute inset-0 bg-black/40" />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                          <div className="absolute bottom-8 left-6 right-6 text-left">
-                            <h3 className="text-2xl font-bold text-white leading-tight" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                              {nextServiceData.title.split(' ').map((word, i, arr) => (
-                                <span key={i}>
-                                  {word}
-                                  {i < arr.length - 1 && <br />}
-                                </span>
-                              ))}
-                            </h3>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-
-                    {/* Navigation Controls */}
-                    <div className="relative mt-8 md:mt-0 md:absolute md:-bottom-16 md:left-0 flex flex-col md:flex-row items-center gap-3 z-50">
-                      <div className="flex items-center gap-3">
-                        <button 
-                          onClick={prevService}
-                          className="w-12 h-12 rounded-full bg-white text-[#222221] flex items-center justify-center transition-all shadow-lg hover:shadow-xl hover:bg-[#F9DC0A] hover:text-[#222221]"
-                          aria-label="Previous service"
-                        >
-                          <span className="text-xl">←</span>
-                        </button>
-                        <button 
-                          onClick={nextService}
-                          className="w-12 h-12 rounded-full bg-white text-[#222221] flex items-center justify-center transition-all shadow-lg hover:shadow-xl hover:bg-[#F9DC0A] hover:text-[#222221]"
-                          aria-label="Next service"
-                        >
-                          <span className="text-xl">→</span>
-                        </button>
-                      </div>
-                      <div className="flex items-center md:ml-3">
-                        <span className="text-gray-400 md:text-white text-2xl font-bold" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                          {String(currentIndex + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-gray-400 md:text-white/60 text-lg ml-1" style={{ fontFamily: 'Corbel, sans-serif' }}>
-                          / {String(heroServices.length).padStart(2, '0')}
-                        </span>
-                      </div>
-                    </div>
+                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                    <h3 className="card-title card-title-light">
+                      {card.title}
+                    </h3>
+                    <p className="body-copy body-copy-light mt-2.5 max-w-[300px]">
+                      {card.text}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-base font-semibold text-white md:text-lg">
+                      {card.cta}
+                      <ArrowUpRight
+                        className="h-5 w-5 transition-transform duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        weight="bold"
+                      />
+                    </span>
                   </div>
                 </div>
+              </Link>
+            </div>
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function Hero() {
+  const reduce = useReducedMotion();
+  const { openEnquiry } = useEnquiry();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+
+  return (
+    <section id="home" ref={ref} className="relative bg-white">
+      <div className="px-3 pt-3 md:px-5 md:pt-4">
+        <div className="relative overflow-hidden rounded-[2rem] md:rounded-[2.5rem]">
+          <motion.div
+            className="absolute inset-0"
+            style={reduce ? undefined : { y: mediaY, scale: mediaScale }}
+          >
+            {reduce ? (
+              <Image
+                src={heroImage}
+                alt="Dubai skyline and waterfront residences"
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="100vw"
+              />
+            ) : (
+              <>
+                <Image
+                  src={heroImage}
+                  alt=""
+                  fill
+                  priority
+                  className="object-cover object-center"
+                  sizes="100vw"
+                  aria-hidden
+                />
+                <video
+                  className="absolute inset-0 h-full w-full object-cover"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  poster={heroImage}
+                >
+                  <source src={heroVideo} type="video/mp4" />
+                </video>
+              </>
+            )}
+            <div className="absolute inset-0 bg-black/35" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/88" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_left_center,rgba(0,0,0,0.45),transparent_58%)]" />
+          </motion.div>
+
+          <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1400px] items-end px-5 pb-14 pt-32 md:min-h-[calc(100dvh-2rem)] md:items-center md:px-8 md:pb-24 md:pt-28">
+            <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-7">
+                <motion.h1
+                  initial={reduce ? false : { opacity: 0, y: 44 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.95, ease: easeOut }}
+                  className="display text-[3.15rem] leading-[1.02] text-white md:text-6xl lg:text-[5.15rem]"
+                >
+                  <span className="block text-white/90">{site.name}</span>
+                  <span className="mt-2 block pb-1 drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
+                    {site.tagline}
+                  </span>
+                </motion.h1>
+
+                <motion.p
+                  initial={reduce ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.12, ease: easeOut }}
+                  className="section-lead section-lead-light !mt-6"
+                >
+                  {site.description} Off-plan and resale, with clear advice from
+                  first message to handover.
+                </motion.p>
+
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.75, delay: 0.24, ease: easeOut }}
+                  className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
+                >
+                  <button
+                    type="button"
+                    onClick={() => openEnquiry("general")}
+                    className="btn btn-primary group justify-between gap-5 pr-2.5 pl-8"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <ChatText weight="fill" className="h-6 w-6" />
+                      Send an enquiry
+                    </span>
+                    <span className="btn-arrow bg-[var(--ink)] text-white transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-white group-hover:text-[var(--accent)]">
+                      <ArrowUpRight className="h-5 w-5" weight="bold" />
+                    </span>
+                  </button>
+
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href="#services"
+                      className="btn btn-secondary group flex-1 sm:flex-none"
+                    >
+                      View services
+                      <span className="btn-arrow !h-11 !w-11 bg-white/15 transition-transform duration-500 group-hover:translate-y-0.5">
+                        <ArrowDown className="h-5 w-5" weight="bold" />
+                      </span>
+                    </Link>
+
+                    <a
+                      href={whatsappUrl("general")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Chat on WhatsApp"
+                      className="inline-flex h-[var(--control-h)] w-[var(--control-h)] shrink-0 items-center justify-center rounded-full bg-[#1FAF5A] text-white shadow-[0_14px_32px_rgba(31,175,90,0.35)] transition-all duration-500 ease-[var(--ease-soft)] hover:-translate-y-0.5 hover:scale-105 hover:bg-[#19a052] active:scale-[0.98]"
+                    >
+                      <WhatsappLogo weight="fill" className="h-7 w-7" />
+                    </a>
+                  </div>
+                </motion.div>
+              </div>
+
+              <div className="relative hidden lg:col-span-5 lg:block">
+                <HeroCards reduce={reduce} variant="overlay" />
               </div>
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="px-5 pb-6 pt-6 md:px-8 lg:hidden">
+        <HeroCards reduce={reduce} variant="stack" />
       </div>
     </section>
   );
