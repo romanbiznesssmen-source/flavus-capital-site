@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, ChatText } from "@phosphor-icons/react";
 import { fadeUp } from "@/lib/motion";
 import { useEnquiry } from "./EnquiryProvider";
+import EnquiryArrow from "./EnquiryArrow";
 
 export default function FinalCta() {
   const reduce = useReducedMotion();
@@ -25,7 +26,21 @@ export default function FinalCta() {
             aria-hidden
           />
 
-          <div className="relative flex flex-col items-center px-8 py-14 text-center md:px-14 md:py-[4.5rem]">
+          <div
+            className="pointer-events-none absolute inset-x-0 -bottom-32 flex justify-center opacity-[0.18] md:-bottom-40 md:opacity-[0.22]"
+            aria-hidden
+          >
+            <Image
+              src="/media/dubai-skyline-silhouette.webp"
+              alt=""
+              width={1400}
+              height={360}
+              className="mx-auto h-auto w-[92%] max-w-5xl brightness-0 invert md:w-[88%]"
+              sizes="(max-width: 1400px) 92vw, 1100px"
+            />
+          </div>
+
+          <div className="relative z-10 flex flex-col items-center px-8 py-14 text-center md:px-14 md:py-[4.5rem]">
             <div className="mx-auto max-w-3xl">
               <h2 className="section-title section-title-light">
                 Tell us what you need — we will reply with clear next steps
@@ -39,13 +54,10 @@ export default function FinalCta() {
             <button
               type="button"
               onClick={() => openEnquiry("general")}
-              className="btn btn-primary group mt-10 pr-2.5 pl-8"
+              className="btn btn-primary group mt-10 w-full justify-between gap-5 pr-2.5 pl-8 sm:w-auto"
             >
-              <ChatText weight="fill" className="h-6 w-6" />
               Open enquiry form
-              <span className="btn-arrow bg-black/[0.06] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-white/15">
-                <ArrowUpRight className="h-5 w-5" weight="bold" />
-              </span>
+              <EnquiryArrow className="ml-auto transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
         </motion.div>

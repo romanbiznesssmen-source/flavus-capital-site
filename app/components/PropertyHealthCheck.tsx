@@ -39,13 +39,13 @@ export default function PropertyHealthCheck() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30" />
 
         <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-28 md:px-8 md:py-36">
-          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
             <motion.div
               initial={reduce ? false : { opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.85, ease: easeOut }}
-              className="lg:col-span-6"
+              className="lg:col-span-6 lg:self-center"
             >
               <h2 className="section-title section-title-light">
                 What&apos;s the right move for your property?
@@ -67,7 +67,7 @@ export default function PropertyHealthCheck() {
               </button>
             </motion.div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-6 lg:grid-cols-1 lg:gap-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:col-span-6 lg:grid-cols-1 lg:gap-5">
               {healthCheckPillars.map((pillar, index) => (
                 <motion.div
                   key={pillar.title}
@@ -76,15 +76,19 @@ export default function PropertyHealthCheck() {
                   viewport={{ once: true, amount: 0.3 }}
                   transition={stagger(index, 0.1)}
                   whileHover={reduce ? undefined : { x: 3 }}
-                  className="rounded-[var(--radius-card)] border border-white/20 bg-black/35 p-7 backdrop-blur-md ring-1 ring-inset ring-white/10 md:p-8"
+                  className="rounded-[var(--radius-card)] border border-white/20 bg-black/35 p-6 backdrop-blur-md ring-1 ring-inset ring-white/10 md:p-7"
                 >
-                  <div className="icon-bubble icon-bubble-glass mb-5 !h-14 !w-14">
-                    <SiteIcon name={pillar.icon} weight="regular" />
+                  <div className="icon-bubble icon-bubble-glass mb-4 !h-12 !w-12 md:mb-5 md:!h-14 md:!w-14">
+                    <SiteIcon
+                      name={pillar.icon}
+                      className="h-6 w-6 md:h-7 md:w-7"
+                      weight="regular"
+                    />
                   </div>
-                  <h3 className="card-title card-title-light">
+                  <h3 className="card-title card-title-light !text-[1.35rem] md:!text-[1.55rem]">
                     {pillar.title}
                   </h3>
-                  <p className="body-copy body-copy-light mt-3">
+                  <p className="body-copy body-copy-light mt-2.5 !text-[1rem] md:!text-[1.05rem]">
                     {pillar.text}
                   </p>
                 </motion.div>

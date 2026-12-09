@@ -48,7 +48,7 @@ export default function Services() {
                 <button
                   type="button"
                   onClick={() => openEnquiry(service.topic, service.title)}
-                  className="shell-inner group relative block min-h-[440px] w-full cursor-pointer bg-transparent text-left md:min-h-full"
+                  className="shell-inner group relative flex min-h-[480px] w-full cursor-pointer flex-col bg-transparent text-left md:min-h-full"
                 >
                   <Image
                     src={service.image}
@@ -61,24 +61,24 @@ export default function Services() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/25" />
                   <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/55 to-transparent" />
 
-                  <div className="icon-bubble icon-bubble-glass absolute left-7 top-7 transition-transform duration-500 group-hover:scale-110 md:left-9 md:top-9">
-                    <SiteIcon name={service.icon} weight="regular" />
-                  </div>
+                  <div className="relative z-10 flex flex-1 flex-col p-6 md:p-10">
+                    <div className="icon-bubble icon-bubble-glass transition-transform duration-500 group-hover:scale-110">
+                      <SiteIcon name={service.icon} weight="regular" />
+                    </div>
 
-                  <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-11">
-                    <div className="flex items-end justify-between gap-5">
+                    <div className="mt-auto flex items-end justify-between gap-4 pt-8">
                       <div className="min-w-0 flex-1">
-                        <h3 className="display text-[2rem] text-white md:text-[2.9rem]">
+                        <h3 className="display text-[1.85rem] leading-[1.1] text-white md:text-[2.9rem]">
                           {service.title}
                         </h3>
-                        <p className="body-copy body-copy-light mt-3.5 max-w-xl">
+                        <p className="body-copy body-copy-light mt-3 max-w-xl">
                           {service.description}
                         </p>
-                        <ul className="mt-6 space-y-3">
+                        <ul className="mt-5 space-y-2.5">
                           {service.points.map((point) => (
                             <li
                               key={point}
-                              className="flex items-start gap-2.5 text-[1.0625rem] text-white md:text-lg"
+                              className="flex items-start gap-2.5 text-[1.05rem] text-white md:text-lg"
                             >
                               <Check
                                 className="mt-1 h-5 w-5 shrink-0 text-white/90"

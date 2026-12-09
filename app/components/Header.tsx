@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ChatText, List, X, WhatsappLogo } from "@phosphor-icons/react";
+import { List, X, WhatsappLogo } from "@phosphor-icons/react";
 import { site, whatsappUrl } from "@/lib/site";
 import { useEnquiry } from "./EnquiryProvider";
+import EnquiryArrow from "./EnquiryArrow";
 
 const nav = [
   { href: "#services", label: "Services" },
@@ -79,14 +80,17 @@ export default function Header() {
             <button
               type="button"
               onClick={() => openEnquiry("general")}
-              className={`hidden items-center gap-2.5 rounded-full px-5 py-3 text-[1.05rem] font-semibold transition-all duration-300 active:scale-[0.98] sm:inline-flex ${
+              className={`group inline-flex items-center justify-between gap-2 rounded-full py-1 pr-1 pl-3.5 text-sm font-semibold transition-all duration-300 active:scale-[0.98] sm:min-w-[9.5rem] sm:gap-3 sm:py-1.5 sm:pr-1.5 sm:pl-5 sm:text-[1.05rem] ${
                 solid
                   ? "bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-black/5"
                   : "bg-white/12 text-white ring-1 ring-white/25 hover:bg-white/18"
               }`}
             >
-              <ChatText weight="fill" className="h-5 w-5" />
               Enquire
+              <EnquiryArrow
+                size="sm"
+                className="ml-auto transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </button>
 
             <a
@@ -147,10 +151,10 @@ export default function Header() {
                   close();
                   openEnquiry("general");
                 }}
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[var(--surface-soft)] px-7 py-4 text-base font-semibold text-[var(--ink)]"
+                className="group inline-flex w-full items-center justify-between gap-3 rounded-full bg-[var(--surface-soft)] py-2 pr-2 pl-7 text-base font-semibold text-[var(--ink)]"
               >
-                <ChatText weight="fill" className="h-5 w-5" />
                 Send an enquiry
+                <EnquiryArrow className="ml-auto transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
               <a
                 href={whatsappUrl("general")}

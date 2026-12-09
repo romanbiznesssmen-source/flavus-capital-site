@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   motion,
@@ -10,22 +11,6 @@ import {
 } from "motion/react";
 import { stats } from "@/lib/site";
 import { fadeUp, stagger } from "@/lib/motion";
-
-function UaeFlag({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 12 6"
-      className={className}
-      aria-hidden
-      focusable="false"
-    >
-      <rect width="12" height="2" y="0" fill="#00732f" />
-      <rect width="12" height="2" y="2" fill="#ffffff" />
-      <rect width="12" height="2" y="4" fill="#000000" />
-      <rect width="3" height="6" fill="#ff0000" />
-    </svg>
-  );
-}
 
 function CountValue({
   value,
@@ -92,10 +77,16 @@ export default function Stats() {
             />
 
             <div
-              className="pointer-events-none absolute -right-6 top-1/2 hidden w-40 -translate-y-1/2 opacity-[0.12] md:block lg:w-52"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] opacity-[0.16] md:h-[62%] md:opacity-[0.18]"
               aria-hidden
             >
-              <UaeFlag className="h-auto w-full rounded-sm shadow-none" />
+              <Image
+                src="/media/dubai-skyline-silhouette.webp"
+                alt=""
+                fill
+                className="object-contain object-bottom brightness-0 invert"
+                sizes="1400px"
+              />
             </div>
 
             <div className="relative grid grid-cols-2 gap-10 lg:grid-cols-4 lg:gap-7">
@@ -111,10 +102,16 @@ export default function Stats() {
                   <p className="display flex items-center justify-center gap-3 text-5xl text-white md:text-6xl lg:justify-start lg:text-[3.5rem]">
                     {item.kind === "flag" ? (
                       <>
-                        <span className="inline-flex h-9 w-14 overflow-hidden rounded-[0.4rem] ring-1 ring-white/25 md:h-10 md:w-16">
-                          <UaeFlag className="h-full w-full object-cover" />
-                        </span>
                         <span>{item.value}</span>
+                        <span className="inline-flex h-10 w-14 items-center justify-center md:h-12 md:w-16">
+                          <Image
+                            src="/ae.svg"
+                            alt=""
+                            width={64}
+                            height={50}
+                            className="h-full w-full object-contain"
+                          />
+                        </span>
                       </>
                     ) : (
                       <CountValue

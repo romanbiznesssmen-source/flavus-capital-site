@@ -4,16 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  ChatText,
-  WhatsappLogo,
-} from "@phosphor-icons/react";
+import { ArrowDown, ArrowUpRight, WhatsappLogo } from "@phosphor-icons/react";
 import { heroCards, heroImage, heroVideo, site, whatsappUrl } from "@/lib/site";
 import { easeOut } from "@/lib/motion";
 import { SiteIcon } from "./icons";
 import { useEnquiry } from "./EnquiryProvider";
+import EnquiryArrow from "./EnquiryArrow";
 
 function HeroCards({
   reduce,
@@ -75,7 +71,7 @@ function HeroCards({
                   !isStack && isTop ? "md:rotate-[-1deg]" : ""
                 } ${!isStack && !isTop ? "md:rotate-[1deg]" : ""}`}
               >
-                <div className="relative aspect-[5/3.35] min-h-[200px] md:min-h-[230px]">
+                <div className="relative flex min-h-[240px] flex-col aspect-[5/3.5] md:min-h-[250px]">
                   <Image
                     src={card.image}
                     alt={card.title}
@@ -86,24 +82,30 @@ function HeroCards({
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20" />
                   <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/50 to-transparent" />
 
-                  <div className="icon-bubble icon-bubble-glass absolute left-5 top-5 !h-14 !w-14">
-                    <SiteIcon name={card.icon} weight="regular" />
-                  </div>
-
-                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                    <h3 className="card-title card-title-light">
-                      {card.title}
-                    </h3>
-                    <p className="body-copy body-copy-light mt-2.5 max-w-[300px]">
-                      {card.text}
-                    </p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-base font-semibold text-white md:text-lg">
-                      {card.cta}
-                      <ArrowUpRight
-                        className="h-5 w-5 transition-transform duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        weight="bold"
+                  <div className="relative z-10 flex flex-1 flex-col p-5 md:p-6">
+                    <div className="icon-bubble icon-bubble-glass !h-12 !w-12 md:!h-14 md:!w-14">
+                      <SiteIcon
+                        name={card.icon}
+                        className="h-6 w-6"
+                        weight="regular"
                       />
-                    </span>
+                    </div>
+
+                    <div className="mt-auto pt-6">
+                      <h3 className="card-title card-title-light !text-[1.45rem] md:!text-[1.6rem]">
+                        {card.title}
+                      </h3>
+                      <p className="body-copy body-copy-light mt-2 max-w-[300px] !text-[0.98rem] md:!text-[1.05rem]">
+                        {card.text}
+                      </p>
+                      <span className="mt-3.5 inline-flex items-center gap-1.5 text-base font-semibold text-white md:text-lg">
+                        {card.cta}
+                        <ArrowUpRight
+                          className="h-5 w-5 transition-transform duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          weight="bold"
+                        />
+                      </span>
+                    </div>
                   </div>
                 </div>
               </Link>
@@ -182,8 +184,19 @@ export default function Hero() {
                   className="display text-[3.15rem] leading-[1.02] text-white md:text-6xl lg:text-[5.15rem]"
                 >
                   <span className="block text-white/90">{site.name}</span>
-                  <span className="mt-2 block pb-1 drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
-                    {site.tagline}
+                  <span className="mt-2 block drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
+                    Real Estate
+                  </span>
+                  <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 pb-1 drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
+                    <span>Across the UAE</span>
+                    <Image
+                      src="/ae.svg"
+                      alt=""
+                      width={72}
+                      height={57}
+                      className="h-[0.72em] w-auto object-contain"
+                      aria-hidden
+                    />
                   </span>
                 </motion.h1>
 
@@ -206,15 +219,10 @@ export default function Hero() {
                   <button
                     type="button"
                     onClick={() => openEnquiry("general")}
-                    className="btn btn-primary group justify-between gap-5 pr-2.5 pl-8"
+                    className="btn btn-primary group w-full justify-between gap-5 pr-2.5 pl-8 sm:w-auto"
                   >
-                    <span className="inline-flex items-center gap-2.5">
-                      <ChatText weight="fill" className="h-6 w-6" />
-                      Send an enquiry
-                    </span>
-                    <span className="btn-arrow bg-[var(--ink)] text-white transition-all duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-white group-hover:text-[var(--accent)]">
-                      <ArrowUpRight className="h-5 w-5" weight="bold" />
-                    </span>
+                    Send an enquiry
+                    <EnquiryArrow className="ml-auto transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
 
                   <div className="flex items-center gap-3">
