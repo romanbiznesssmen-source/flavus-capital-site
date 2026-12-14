@@ -238,7 +238,7 @@ export const aboutHighlights = [
 export const heroCards = [
   {
     title: "Property Health Check",
-    text: "Get a clear view of your property’s value, rental potential and market position — then decide whether to hold, rent or sell.",
+    text: "See your property’s value and rental potential — then decide whether to hold, rent or sell.",
     href: "#health-check",
     cta: "Request a property review",
     icon: "chart" as const,
@@ -246,7 +246,7 @@ export const heroCards = [
   },
   {
     title: "Buy · Sell · Rent · Invest",
-    text: "From off-plan launches and secondary-market properties to commercial real estate and rentals, we help you find the right opportunity and guide you through every step across the UAE.",
+    text: "Off-plan, resale, commercial and rentals — find the right opportunity across the UAE.",
     href: "#services",
     cta: "Explore our services",
     icon: "house" as const,

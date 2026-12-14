@@ -180,25 +180,16 @@ export default function Hero() {
                   initial={reduce ? false : { opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.12, ease: easeOut }}
-                  className="mt-6 max-w-2xl text-xl font-semibold leading-snug text-white md:text-2xl"
+                  className="mt-6 max-w-xl text-lg font-medium leading-snug text-white/90 md:max-w-2xl md:text-xl"
                 >
                   {site.heroLine}
-                </motion.p>
-
-                <motion.p
-                  initial={reduce ? false : { opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.18, ease: easeOut }}
-                  className="section-lead section-lead-light !mt-4 max-w-xl text-pretty md:max-w-2xl"
-                >
-                  {site.description}
                 </motion.p>
 
                 <motion.div
                   initial={reduce ? false : { opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.75, delay: 0.24, ease: easeOut }}
-                  className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
+                  transition={{ duration: 0.75, delay: 0.2, ease: easeOut }}
+                  className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
                 >
                   <button
                     type="button"
