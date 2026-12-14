@@ -1,6 +1,7 @@
 /* TEAM */
 Agency: Flavus Capital
-Contact: hello@flavuscapital.com
+Contact: Customercare@flavus.ae
+Phone: +971 52 719 9352
 Location: Dubai, United Arab Emirates
 
 /* SITE */

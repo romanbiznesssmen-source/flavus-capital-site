@@ -43,21 +43,24 @@ export default function FinalCta() {
           <div className="relative z-10 flex flex-col items-center px-8 py-14 text-center md:px-14 md:py-[4.5rem]">
             <div className="mx-auto max-w-3xl">
               <h2 className="section-title section-title-light">
-                Tell us what you need — we will reply with clear next steps
+                Let&apos;s Discuss Your Property Plans
               </h2>
               <p className="section-lead section-lead-light mx-auto">
-                Buying, selling, renting out or a Property Health Check. Send a
-                short enquiry and we will come back the same business day.
+                Tell us what you&apos;re looking to buy, sell, rent or review.
+                Share a few details and our team will come back with clear next
+                steps.
               </p>
             </div>
 
             <button
               type="button"
               onClick={() => openEnquiry("general")}
-              className="btn btn-primary group mt-10 w-full justify-between gap-5 pr-2.5 pl-8 sm:w-auto"
+              className="btn btn-primary group mt-10 w-full max-w-full justify-between gap-3 pr-2 pl-5 sm:w-auto sm:gap-5 sm:pr-2.5 sm:pl-8"
             >
-              Open enquiry form
-              <EnquiryArrow className="ml-auto transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className="min-w-0 flex-1 text-pretty sm:flex-none">
+                Start an Enquiry
+              </span>
+              <EnquiryArrow className="ml-auto shrink-0 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
         </motion.div>

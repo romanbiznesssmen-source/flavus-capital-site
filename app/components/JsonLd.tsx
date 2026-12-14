@@ -64,6 +64,15 @@ export default function JsonLd() {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
+          name: "Commercial Real Estate",
+          description:
+            "Commercial property search, assessment and transaction support across the UAE.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
           name: "Property Health Check",
           description:
             "Market analysis to help owners decide whether to hold, rent out or sell.",

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { ArrowDown, ArrowUpRight, WhatsappLogo } from "@phosphor-icons/react";
-import { heroCards, heroImage, heroVideo, site, whatsappUrl } from "@/lib/site";
+import { heroCards, heroImage, site, whatsappUrl } from "@/lib/site";
 import { easeOut } from "@/lib/motion";
 import { SiteIcon } from "./icons";
 import { useEnquiry } from "./EnquiryProvider";
@@ -48,13 +48,13 @@ function HeroCards({
               isStack
                 ? `relative ${
                     isTop
-                      ? "z-20 mb-[-1.75rem] ml-0 mr-5 w-[92%] -rotate-2"
-                      : "z-10 ml-5 mr-0 mt-1 w-[92%] rotate-2"
+                      ? "z-20 mb-[-1rem] ml-0 mr-4 w-[94%] -rotate-1"
+                      : "z-10 ml-4 mr-0 mt-0 w-[94%] rotate-1"
                   }`
                 : `relative ${
                     isTop
-                      ? "lg:z-20 lg:mb-[-2rem] lg:mr-6 lg:w-[93%]"
-                      : "lg:z-10 lg:ml-6 lg:w-[93%]"
+                      ? "lg:z-20 lg:mb-[-1.25rem] lg:mr-5 lg:w-[95%]"
+                      : "lg:z-10 lg:ml-5 lg:w-[95%]"
                   }`
             }
           >
@@ -71,7 +71,7 @@ function HeroCards({
                   !isStack && isTop ? "md:rotate-[-1deg]" : ""
                 } ${!isStack && !isTop ? "md:rotate-[1deg]" : ""}`}
               >
-                <div className="relative flex min-h-[240px] flex-col aspect-[5/3.5] md:min-h-[250px]">
+                <div className="relative flex min-h-[220px] flex-col">
                   <Image
                     src={card.image}
                     alt={card.title}
@@ -91,17 +91,17 @@ function HeroCards({
                       />
                     </div>
 
-                    <div className="mt-auto pt-6">
-                      <h3 className="card-title card-title-light !text-[1.45rem] md:!text-[1.6rem]">
+                    <div className="mt-auto pt-8">
+                      <h3 className="card-title card-title-light !text-[1.35rem] leading-snug md:!text-[1.5rem]">
                         {card.title}
                       </h3>
-                      <p className="body-copy body-copy-light mt-2 max-w-[300px] !text-[0.98rem] md:!text-[1.05rem]">
+                      <p className="body-copy body-copy-light mt-2.5 !text-[0.95rem] leading-relaxed md:!text-[1.02rem]">
                         {card.text}
                       </p>
                       <span className="mt-3.5 inline-flex items-center gap-1.5 text-base font-semibold text-white md:text-lg">
                         {card.cta}
                         <ArrowUpRight
-                          className="h-5 w-5 transition-transform duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          className="h-5 w-5 shrink-0 transition-transform duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           weight="bold"
                         />
                       </span>
@@ -136,38 +136,14 @@ export default function Hero() {
             className="absolute inset-0"
             style={reduce ? undefined : { y: mediaY, scale: mediaScale }}
           >
-            {reduce ? (
-              <Image
-                src={heroImage}
-                alt="Dubai skyline and waterfront residences"
-                fill
-                priority
-                className="object-cover object-center"
-                sizes="100vw"
-              />
-            ) : (
-              <>
-                <Image
-                  src={heroImage}
-                  alt=""
-                  fill
-                  priority
-                  className="object-cover object-center"
-                  sizes="100vw"
-                  aria-hidden
-                />
-                <video
-                  className="absolute inset-0 h-full w-full object-cover"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  poster={heroImage}
-                >
-                  <source src={heroVideo} type="video/mp4" />
-                </video>
-              </>
-            )}
+            <Image
+              src={heroImage}
+              alt="Dubai skyline mural"
+              fill
+              priority
+              className="object-cover object-center"
+              sizes="100vw"
+            />
             <div className="absolute inset-0 bg-black/35" />
             <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/50 to-black/88" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/25 to-transparent" />
@@ -204,10 +180,18 @@ export default function Hero() {
                   initial={reduce ? false : { opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.12, ease: easeOut }}
-                  className="section-lead section-lead-light !mt-6"
+                  className="mt-6 max-w-2xl text-xl font-semibold leading-snug text-white md:text-2xl"
                 >
-                  {site.description} Off-plan and resale, with clear advice from
-                  first message to handover.
+                  {site.heroLine}
+                </motion.p>
+
+                <motion.p
+                  initial={reduce ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.18, ease: easeOut }}
+                  className="section-lead section-lead-light !mt-4 max-w-xl text-pretty md:max-w-2xl"
+                >
+                  {site.description}
                 </motion.p>
 
                 <motion.div
@@ -219,10 +203,12 @@ export default function Hero() {
                   <button
                     type="button"
                     onClick={() => openEnquiry("general")}
-                    className="btn btn-primary group w-full justify-between gap-5 pr-2.5 pl-8 sm:w-auto"
+                    className="btn btn-primary group w-full max-w-full justify-between gap-3 pr-2 pl-5 sm:w-auto sm:gap-5 sm:pr-2.5 sm:pl-8"
                   >
-                    Send an enquiry
-                    <EnquiryArrow className="ml-auto transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span className="min-w-0 flex-1 text-pretty sm:flex-none">
+                      Speak with an Advisor
+                    </span>
+                    <EnquiryArrow className="ml-auto shrink-0 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
 
                   <div className="flex items-center gap-3">
@@ -230,7 +216,7 @@ export default function Hero() {
                       href="#services"
                       className="btn btn-secondary group flex-1 sm:flex-none"
                     >
-                      View services
+                      Our services
                       <span className="btn-arrow !h-11 !w-11 bg-white/15 transition-transform duration-500 group-hover:translate-y-0.5">
                         <ArrowDown className="h-5 w-5" weight="bold" />
                       </span>

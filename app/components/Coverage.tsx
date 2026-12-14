@@ -1,7 +1,12 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { coverage } from "@/lib/site";
+import {
+  coverage,
+  coverageLead,
+  coverageText,
+  coverageTitle,
+} from "@/lib/site";
 import { fadeUp, stagger } from "@/lib/motion";
 import { SiteIcon } from "./icons";
 
@@ -15,13 +20,11 @@ export default function Coverage() {
           {...(reduce ? {} : fadeUp)}
           className="mx-auto mb-14 max-w-3xl text-center md:mx-0 md:mb-20 md:text-left"
         >
-          <h2 className="section-title">
-            Built for owners and buyers across the UAE
-          </h2>
-          <p className="section-lead mx-auto md:mx-0">
-            A focused real estate practice with clear advice, direct access and
-            support through every stage of the deal.
+          <p className="text-sm font-semibold tracking-[0.16em] text-[var(--accent)] uppercase md:text-base">
+            {coverageTitle}
           </p>
+          <h2 className="section-title mt-3">{coverageLead}</h2>
+          <p className="section-lead mx-auto md:mx-0">{coverageText}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -35,12 +38,14 @@ export default function Coverage() {
               whileHover={reduce ? undefined : { y: -5 }}
               className="shell group"
             >
-              <div className="shell-inner flex h-full flex-col items-center px-8 py-10 text-center sm:items-start sm:text-left">
+              <div className="shell-inner flex h-full flex-col items-center px-6 py-9 text-center sm:items-start sm:px-8 sm:py-10 sm:text-left">
                 <div className="icon-bubble icon-bubble-accent mb-6 transition-transform duration-500 ease-[var(--ease-soft)] group-hover:scale-110">
                   <SiteIcon name={item.icon} weight="regular" />
                 </div>
-                <h3 className="card-title">{item.title}</h3>
-                <p className="body-copy mt-3">{item.text}</p>
+                <h3 className="card-title text-pretty !text-[1.35rem] md:!text-[1.55rem]">
+                  {item.title}
+                </h3>
+                <p className="body-copy mt-3 text-pretty">{item.text}</p>
               </div>
             </motion.div>
           ))}

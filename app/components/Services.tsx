@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check } from "@phosphor-icons/react";
-import { services } from "@/lib/site";
+import { services, servicesIntro } from "@/lib/site";
 import { fadeUp, stagger } from "@/lib/motion";
 import { SiteIcon } from "./icons";
 import { useEnquiry } from "./EnquiryProvider";
@@ -17,23 +17,16 @@ export default function Services() {
       <div className="page-wrap">
         <motion.div
           {...(reduce ? {} : fadeUp)}
-          className="mb-14 max-w-2xl md:mb-16"
+          className="mb-14 max-w-3xl md:mb-16"
         >
           <h2 className="section-title">Services</h2>
-          <p className="section-lead">
-            We work with both new developments and resale properties across the
-            UAE. Tap a service to send a short enquiry.
-          </p>
+          <p className="section-lead">{servicesIntro}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-6">
           {services.map((service, index) => {
             const span =
-              index === 0
-                ? "md:col-span-7 md:min-h-[560px]"
-                : index === 1
-                  ? "md:col-span-5 md:min-h-[560px]"
-                  : "md:col-span-12 md:min-h-[380px]";
+              index % 2 === 0 ? "md:col-span-7" : "md:col-span-5";
 
             return (
               <motion.div
@@ -48,7 +41,7 @@ export default function Services() {
                 <button
                   type="button"
                   onClick={() => openEnquiry(service.topic, service.title)}
-                  className="shell-inner group relative flex min-h-[480px] w-full cursor-pointer flex-col bg-transparent text-left md:min-h-full"
+                  className="shell-inner group relative flex min-h-[420px] w-full cursor-pointer flex-col bg-transparent text-left md:min-h-[480px]"
                 >
                   <Image
                     src={service.image}
@@ -61,37 +54,37 @@ export default function Services() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/25" />
                   <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/55 to-transparent" />
 
-                  <div className="relative z-10 flex flex-1 flex-col p-6 md:p-10">
-                    <div className="icon-bubble icon-bubble-glass transition-transform duration-500 group-hover:scale-110">
-                      <SiteIcon name={service.icon} weight="regular" />
-                    </div>
-
-                    <div className="mt-auto flex items-end justify-between gap-4 pt-8">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="display text-[1.85rem] leading-[1.1] text-white md:text-[2.9rem]">
-                          {service.title}
-                        </h3>
-                        <p className="body-copy body-copy-light mt-3 max-w-xl">
-                          {service.description}
-                        </p>
-                        <ul className="mt-5 space-y-2.5">
-                          {service.points.map((point) => (
-                            <li
-                              key={point}
-                              className="flex items-start gap-2.5 text-[1.05rem] text-white md:text-lg"
-                            >
-                              <Check
-                                className="mt-1 h-5 w-5 shrink-0 text-white/90"
-                                weight="bold"
-                              />
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ul>
+                  <div className="relative z-10 flex flex-1 flex-col p-6 md:p-9 lg:p-10">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="icon-bubble icon-bubble-glass transition-transform duration-500 group-hover:scale-110">
+                        <SiteIcon name={service.icon} weight="regular" />
                       </div>
                       <span className="icon-bubble shrink-0 bg-white text-[var(--ink)] transition-transform duration-500 ease-[var(--ease-soft)] group-hover:translate-x-1 group-hover:-translate-y-1">
                         <ArrowUpRight weight="bold" />
                       </span>
+                    </div>
+
+                    <div className="mt-auto min-w-0 pt-10">
+                      <h3 className="display text-[1.7rem] leading-[1.12] text-white md:text-[2.35rem] lg:text-[2.7rem]">
+                        {service.title}
+                      </h3>
+                      <p className="body-copy body-copy-light mt-3 text-pretty">
+                        {service.description}
+                      </p>
+                      <ul className="mt-5 space-y-2.5">
+                        {service.points.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-2.5 text-[1.02rem] leading-snug text-white md:text-[1.1rem]"
+                          >
+                            <Check
+                              className="mt-0.5 h-5 w-5 shrink-0 text-white/90"
+                              weight="bold"
+                            />
+                            <span className="text-pretty">{point}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 </button>

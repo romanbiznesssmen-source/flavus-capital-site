@@ -47,21 +47,25 @@ export default function PropertyHealthCheck() {
               transition={{ duration: 0.85, ease: easeOut }}
               className="lg:col-span-6 lg:self-center"
             >
-              <h2 className="section-title section-title-light">
-                What&apos;s the right move for your property?
+              <p className="text-sm font-semibold tracking-[0.16em] text-white/70 uppercase md:text-base">
+                Property Health Check
+              </p>
+              <h2 className="section-title section-title-light mt-3">
+                What&apos;s the Right Next Step for Your Property?
               </h2>
               <p className="section-lead section-lead-light">
-                We analyse comparable sales, rental demand and ownership costs
-                to help you decide whether to hold, rent out or sell your
-                property.
+                We review comparable sales, rental demand and ownership costs to
+                help you assess whether to hold, rent out or sell.
               </p>
               <button
                 type="button"
                 onClick={() => openEnquiry("health-check")}
-                className="btn btn-primary group mt-9 pr-2.5 pl-8"
+                className="btn btn-primary group mt-9 w-full max-w-full justify-between gap-3 pr-2 pl-5 sm:w-auto sm:gap-4 sm:pr-2.5 sm:pl-7"
               >
-                Request a Property Health Check
-                <span className="btn-arrow bg-black/[0.06] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:bg-white/15">
+                <span className="min-w-0 flex-1 text-pretty sm:flex-none">
+                  Request a Property Review
+                </span>
+                <span className="btn-arrow shrink-0 bg-black/[0.06] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:bg-white/15">
                   <ArrowUpRight className="h-5 w-5" weight="bold" />
                 </span>
               </button>

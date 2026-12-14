@@ -113,16 +113,18 @@ export default function Stats() {
                           />
                         </span>
                       </>
+                    ) : item.kind === "text" ? (
+                      <span>{item.value}</span>
                     ) : (
                       <CountValue
                         value={item.value}
-                        suffix={item.suffix}
+                        suffix={"suffix" in item ? item.suffix : ""}
                         active={inView}
                         reduce={reduce}
                       />
                     )}
                   </p>
-                  <p className="mt-3 text-base font-medium tracking-wide text-white/60 uppercase md:text-lg md:normal-case md:tracking-normal md:text-white/75">
+                  <p className="mt-3 text-pretty text-sm font-medium leading-snug tracking-wide text-white/60 uppercase md:text-lg md:normal-case md:tracking-normal md:text-white/75">
                     {item.label}
                   </p>
                 </motion.div>

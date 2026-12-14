@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { UserFocus } from "@phosphor-icons/react";
-import { aboutHighlights } from "@/lib/site";
+import { aboutHighlights, aboutParagraphs } from "@/lib/site";
 import { fadeUp, stagger } from "@/lib/motion";
 import { SiteIcon } from "./icons";
 
@@ -39,17 +39,14 @@ export default function About() {
         <motion.div {...(reduce ? {} : fadeUp)} className="md:col-span-7">
           <h2 className="section-title">About Flavus Capital</h2>
           <div className="mt-7 max-w-[58ch] space-y-4">
-            <p className="body-copy !text-[1.15rem] md:!text-[1.25rem]">
-              Flavus Capital is a full-service real estate agency. Our founder
-              brings 10 years of experience in Dubai. We support clients from
-              property selection and negotiation through handover, leasing and
-              resale.
-            </p>
-            <p className="body-copy !text-[1.15rem] md:!text-[1.25rem]">
-              Whether you are buying your first home, selling an investment or
-              deciding what to do with a unit you already own, we keep the
-              process clear, practical and grounded in local market reality.
-            </p>
+            {aboutParagraphs.map((paragraph) => (
+              <p
+                key={paragraph.slice(0, 24)}
+                className="body-copy !text-[1.15rem] md:!text-[1.25rem]"
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-3">
@@ -65,10 +62,10 @@ export default function About() {
                 <div className="icon-bubble icon-bubble-accent mx-auto mb-5 sm:mx-0">
                   <SiteIcon name={item.icon} weight="regular" />
                 </div>
-                <h3 className="card-title !text-[1.35rem] md:!text-[1.5rem]">
+                <h3 className="card-title text-pretty !text-[1.35rem] md:!text-[1.5rem]">
                   {item.title}
                 </h3>
-                <p className="body-copy mt-3">{item.text}</p>
+                <p className="body-copy mt-3 text-pretty">{item.text}</p>
               </motion.div>
             ))}
           </div>

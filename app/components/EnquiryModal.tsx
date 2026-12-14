@@ -12,6 +12,7 @@ const SERVICE_MAP: Record<EnquiryTopic, string> = {
   buy: "buy",
   sell: "sell",
   rent: "rent",
+  commercial: "commercial",
   "health-check": "health-check",
 };
 

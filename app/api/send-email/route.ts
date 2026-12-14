@@ -13,6 +13,7 @@ const SERVICE_NAMES: Record<string, string> = {
   buy: "Buy a Property",
   sell: "Sell Your Property",
   rent: "Rent Out Your Property",
+  commercial: "Commercial Real Estate",
   "health-check": "Property Health Check",
 };
 

@@ -7,6 +7,7 @@ export type EnquiryTopic =
   | "buy"
   | "sell"
   | "rent"
+  | "commercial"
   | "health-check";
 
 export type EnquiryContextValue = {

@@ -14,11 +14,12 @@ import {
 } from "./enquiry-context";
 
 const TITLES: Record<EnquiryTopic, string> = {
-  general: "Send an enquiry",
+  general: "Start an Enquiry",
   buy: "Buy a property",
   sell: "Sell your property",
   rent: "Rent out your property",
-  "health-check": "Request a Property Health Check",
+  commercial: "Commercial real estate",
+  "health-check": "Request a Property Review",
 };
 
 export function EnquiryProvider({ children }: { children: ReactNode }) {

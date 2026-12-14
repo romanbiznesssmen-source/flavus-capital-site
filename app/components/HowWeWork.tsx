@@ -15,10 +15,13 @@ export default function HowWeWork() {
           {...(reduce ? {} : fadeUp)}
           className="mb-14 max-w-3xl md:mb-20"
         >
-          <h2 className="section-title">How we work</h2>
+          <h2 className="section-title">How We Work</h2>
+          <p className="mt-3 text-xl font-semibold text-[var(--ink)] md:text-2xl">
+            A Clear Process, From Brief to Completion
+          </p>
           <p className="section-lead">
-            A simple path from first message to completed transaction, with
-            clear ownership of every step.
+            We bring structure to each property decision, with clear advice and
+            coordinated support at every stage.
           </p>
         </motion.div>
 
@@ -37,7 +40,7 @@ export default function HowWeWork() {
                 <SiteIcon name={step.icon} weight="regular" />
               </div>
               <h3 className="card-title">{step.title}</h3>
-              <p className="body-copy mt-3.5">{step.text}</p>
+              <p className="body-copy mt-3.5 text-pretty">{step.text}</p>
             </motion.div>
           ))}
         </div>

@@ -74,15 +74,20 @@ export default function Contact() {
     <section id="contact" className="section-pad scroll-mt-28 bg-white">
       <div className="page-wrap grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-16">
         <motion.div {...(reduce ? {} : fadeUp)} className="md:col-span-5">
-          <h2 className="section-title">Contact</h2>
+          <h2 className="section-title">Let&apos;s Discuss Your Property Plans</h2>
           <p className="section-lead max-w-md">
-            Tell us what you need. Share a short brief and we will come back
-            with clear next steps on WhatsApp or email.
+            Tell us what you&apos;re looking to buy, sell, rent or review. Share
+            a few details and our team will come back with clear next steps.
           </p>
 
-          <div className="mt-6 inline-flex items-center gap-2.5 rounded-full bg-[var(--surface-soft)] px-5 py-3 text-base text-[var(--ink-muted)] md:text-lg">
-            <Clock className="h-5 w-5 text-[var(--accent)]" weight="regular" />
-            Typical reply: same business day
+          <div className="mt-6 flex w-fit max-w-full items-start gap-2.5 rounded-[1.5rem] bg-[var(--surface-soft)] px-4 py-3 text-base leading-snug text-[var(--ink-muted)] sm:items-center sm:rounded-full sm:px-5 md:text-lg">
+            <Clock
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)] sm:mt-0"
+              weight="regular"
+            />
+            <span className="text-pretty">
+              Typical response time: within 1 hour
+            </span>
           </div>
 
           <ul className="mt-10 space-y-3">
@@ -164,7 +169,7 @@ export default function Contact() {
                 </span>
                 <div>
                   <h3 className="display text-2xl text-[var(--ink)] md:text-[1.75rem]">
-                    Send an enquiry
+                    Start an Enquiry
                   </h3>
                   <p className="mt-1.5 text-base text-[var(--ink-muted)]">
                     Prefer a written brief? Use the form and we will follow up.
@@ -245,7 +250,7 @@ export default function Contact() {
                 className="mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[var(--ink)] px-7 py-4 text-base font-semibold text-white transition-all duration-500 hover:bg-[var(--accent)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 md:w-auto"
               >
                 <PaperPlaneTilt className="h-5 w-5" weight="fill" />
-                {isSubmitting ? "Sending..." : "Send Enquiry"}
+                {isSubmitting ? "Sending..." : "Start an Enquiry"}
               </button>
             </form>
           </div>
